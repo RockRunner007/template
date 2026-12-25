@@ -18,9 +18,11 @@ Environment variables:
 import sys
 import json
 import os
+import re
 import base64
 import urllib.request
 import urllib.error
+import urllib.parse
 from typing import Dict, List, Tuple, Optional
 from datetime import datetime
 
@@ -87,7 +89,7 @@ QUALITY_CHECKS = {
 
 def make_github_request(path: str) -> dict:
     """Make a request to GitHub API"""
-    url = f'https://api.github.com{path}'
+    url = 'https://api.github.com' + urllib.parse.quote(path)
     headers = {
         'User-Agent': 'RepoAnalyzer',
         'Accept': 'application/vnd.github.v3+json',
@@ -405,6 +407,9 @@ def main():
             sys.exit(1)
         
         owner, repo = parts
+        if not all(re.fullmatch(r'[A-Za-z0-9._-]+', p) and p not in ('.', '..') for p in parts):
+            print('Invalid owner or repo name. Use: owner/repo')
+            sys.exit(1)
         output_format = os.environ.get('OUTPUT_FORMAT', 'text')
         
         results = analyze_repository(owner, repo)
