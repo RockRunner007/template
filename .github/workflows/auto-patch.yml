@@ -5,6 +5,9 @@ on:
 #   schedule:
 #     - cron: '0 2 * * 0' # weekly on Sunday
 
+permissions:
+  contents: read
+
 jobs:
   auto-patch:
     runs-on: ubuntu-latest

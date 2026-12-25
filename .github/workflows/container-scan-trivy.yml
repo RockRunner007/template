@@ -3,6 +3,9 @@ name: Container Image Scan (Trivy)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   trivy-scan:
     runs-on: ubuntu-latest

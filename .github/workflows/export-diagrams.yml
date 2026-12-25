@@ -19,6 +19,9 @@ on:
           - svg
           - pdf
 
+permissions:
+  contents: read
+
 jobs:
   export-mermaid:
     runs-on: ubuntu-latest

@@ -3,6 +3,9 @@ name: tfsec IaC Scan
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   tfsec:
     runs-on: ubuntu-latest
