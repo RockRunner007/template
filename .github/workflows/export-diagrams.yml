@@ -25,12 +25,15 @@ permissions:
 jobs:
   export-mermaid:
     runs-on: ubuntu-latest
+    env:
+      # Use the Chrome already on the runner instead of downloading one at install time
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v7
 
       - name: Install mermaid-cli
         run: |
-          npm install -g @mermaid-js/mermaid-cli
+          npm install -g --ignore-scripts @mermaid-js/mermaid-cli@12.2.0
 
       - name: Convert Mermaid Diagrams
         run: |
