@@ -49,11 +49,11 @@ jobs:
             echo "Converting: $mmd_file -> $output_file"
             
             # Convert mermaid to PNG
-            mmdc -i "$mmd_file" -o "$output_file" -w 1024 -s 2
+            mmdc -i "$mmd_file" -o "$output_file" --size 1024 -s 2
             
             # Also create SVG version
             svg_file="${mmd_file%.mmd}.svg"
-            mmdc -i "$mmd_file" -o "$svg_file" -w 1024 -s 2
+            mmdc -i "$mmd_file" -o "$svg_file" --size 1024 -s 2
           done
 
       - name: Upload Diagram Artifacts
