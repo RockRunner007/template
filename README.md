@@ -12,7 +12,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
 2. Put code in `src/` and tests in `tst/`, then replace the placeholder steps in `.github/workflows/test-and-build.yml`.
 3. Update `AGENTS.md`, `SECURITY.md`, `SUPPORT.md` and `codeowners` with your project's details.
 4. Write your first spec by copying the structure of `specs/001-example/`. See [specs/readme.md](specs/readme.md).
-5. If your project calls an AI model, copy `.env.example` to `.env`, then use the [AI security checklist](docs/ai-security.md) and [evals](evals/README.md). If not, delete all three.
+5. If your project calls an AI model, use the [AI security checklist](docs/ai-security.md) and [evals](evals/README.md). If not, delete both. Never commit env files, including examples.
 6. Trim or adapt the guides in `docs/`. Their stack details (Node.js, PostgreSQL, Redis) are examples.
 
 ## Layout

@@ -4,7 +4,8 @@ For any feature that sends data to an AI model or acts on its output. Review it 
 
 ## Keys and spend
 
-- [ ] API keys live in a secret manager or `.env`, never in code, prompts or client-side apps
+- [ ] API keys live in a secret manager, never in code, prompts or client-side apps
+- [ ] No env files are committed, including examples
 - [ ] Each environment has its own key
 - [ ] A spend limit and usage alerts are set with the provider
 - [ ] Requests have timeouts, output token limits and per-user rate limits
