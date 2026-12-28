@@ -111,7 +111,7 @@ redis-cli ping
 Create `.env` file (never commit):
 
 ```bash
-cp .env.example .env
+touch .env
 ```
 
 Edit `.env`:
