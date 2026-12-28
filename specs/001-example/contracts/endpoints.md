@@ -65,7 +65,7 @@ Authenticates user and returns JWT token.
 
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "token": "<jwt>",
   "expiresIn": 3600,
   "user": {
     "id": "user_123",
@@ -176,7 +176,7 @@ Generates new JWT token using refresh token.
 
 ```json
 {
-  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "token": "<jwt>",
   "expiresIn": 3600
 }
 ```

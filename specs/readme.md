@@ -43,6 +43,15 @@ This creates: `specs/NNN-real-time-notifications/spec.md`
 - [NEEDS CLARIFICATION] markers for ambiguities
 - Non-functional requirements
 
+**If the feature uses an AI model, also include:**
+
+- **Model:** provider, model and version, and why it was chosen
+- **Data:** what is sent to the provider, and what must never be sent
+- **Quality:** what counts as a good answer, and the [eval](../evals/README.md) pass rate needed to ship
+- **Limits:** maximum cost and latency per request
+- **Failure:** what users see when the model is slow, unavailable, wrong or declines to answer
+- **Safety:** results of the [AI security checklist](../docs/ai-security.md)
+
 ### 2. Create Implementation Plan (How & Tech Stack)
 
 ```bash
