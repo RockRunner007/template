@@ -1,16 +1,16 @@
 # Template: Secure Project Blueprint
 
-![Build](https://github.com/RockRunner007/template/actions/workflows/test-and-build.yml/badge.svg)
-![CodeQL](https://github.com/RockRunner007/template/actions/workflows/codeql-analysis.yml/badge.svg)
-![License](https://img.shields.io/github/license/RockRunner007/template)
-
 A language-agnostic starting point for internal services, with spec-driven development, security scanning workflows, and process docs you can adapt.
 
 ## Getting started
 
 1. Click **Use this template** on GitHub, or clone the repo.
 2. Put code in `src/` and tests in `tst/`, then replace the placeholder steps in `.github/workflows/test-and-build.yml`.
-3. Update `AGENTS.md`, `SECURITY.md`, `SUPPORT.md` and `codeowners` with your project's details.
+3. Make it yours:
+   - Update `AGENTS.md`, and add your copyright line to `LICENSE`.
+   - Delete or replace `.github/FUNDING.yml`, which points to this template's author.
+   - Turn on **private vulnerability reporting** in the repo's security settings, because `SECURITY.md` links to it.
+   - Add a `.github/CODEOWNERS` file if you want automatic review requests.
 4. Write your first spec by copying the structure of `specs/001-example/`. See [specs/readme.md](specs/readme.md).
 5. If your project calls an AI model, use the [AI security checklist](docs/ai-security.md) and [evals](evals/README.md). If not, delete both. Never commit env files, including examples.
 6. Trim or adapt the guides in `docs/`. Their stack details (Node.js, PostgreSQL, Redis) are examples.
@@ -25,7 +25,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
 | `evals/` | Quality checks for AI output |
 | `infrastructure/terraform/` | Infrastructure as code |
 | `scripts/` | [Repository analyzer](scripts/README.md), which scores a GitHub repo against this template |
-| `_static/` | Architecture diagram and threat model |
+| `_static/` | Sample architecture diagram and threat model to replace with your own |
 | `AGENTS.md` | Instructions for AI coding agents |
 
 ## Docs

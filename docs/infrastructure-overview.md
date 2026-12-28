@@ -320,7 +320,7 @@ Private Subnet (Data)
 | Disk full | < 10% available | Urgent alert |
 | Deployment failure | N/A | Rollback |
 
-See: [Monitoring & Observability Runbook](../runbooks/monitoring-observability.md)
+See: [Monitoring & Observability Runbook](runbooks/monitoring-observability.md)
 
 ## Cost Optimization
 
@@ -389,6 +389,6 @@ terraform apply -var-file=prod.tfvars
 
 ## References
 
-- [Infrastructure as Code](./infrastructure/)
-- [Deployment Runbook](../runbooks/deploy.md)
-- [Monitoring Guide](../runbooks/monitoring-observability.md)
+- [Infrastructure as Code](../infrastructure/)
+- [Deployment Runbook](runbooks/deploy.md)
+- [Monitoring Guide](runbooks/monitoring-observability.md)

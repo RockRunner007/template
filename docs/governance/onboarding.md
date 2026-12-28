@@ -40,9 +40,9 @@ DAYS 2-5:
 - Team meetings and rituals
 
 RESOURCES:
-- [Getting Started Guide](../docs/runbooks/first-time-setup.md)
-- [Spec-Driven Development](../specs/readme.md)
-- [Contributing Guidelines](../CONTRIBUTING.md)
+- [Getting Started Guide](../runbooks/first-time-setup.md)
+- [Spec-Driven Development](../../specs/readme.md)
+- [Contributing Guidelines](../../CONTRIBUTING.md)
 - [Slack Channel](https://slack.com/...)
 
 Your buddy: @bob - he'll be your go-to person for questions
@@ -64,13 +64,13 @@ Looking forward to working with you!
 **Step 1: Clone repository**
 
 ```bash
-git clone https://github.com/RockRunner007/template.git
-cd template
+git clone https://github.com/OWNER/REPO.git
+cd REPO
 ```
 
 **Step 2: Follow setup guide**
 
-- Have them follow [First-Time Setup](first-time-setup.md)
+- Have them follow [First-Time Setup](../runbooks/first-time-setup.md)
 - Buddy available for questions
 - Target: App running locally by lunch
 
@@ -465,7 +465,7 @@ Create file: `docs/team/[name].md`
 
 ## References
 
-- [First-Time Setup](first-time-setup.md)
+- [First-Time Setup](../runbooks/first-time-setup.md)
 - [Contributing Guidelines](../../CONTRIBUTING.md)
 - [Spec-Driven Development](../../specs/readme.md)
 - [Code Review Standards](code-review-standards.md)

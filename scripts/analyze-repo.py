@@ -8,7 +8,7 @@ recommendations for missing or incomplete areas.
 
 Usage:
     python3 scripts/analyze-repo.py <owner>/<repo>
-    python3 scripts/analyze-repo.py RockRunner007/template
+    python3 scripts/analyze-repo.py owner/repo
 
 Environment variables:
     GITHUB_TOKEN - GitHub API token for higher rate limits
@@ -355,7 +355,7 @@ def analyze_repository(owner: str, repo: str) -> dict:
 def main():
     if len(sys.argv) < 2:
         print('Usage: python3 scripts/analyze-repo.py <owner>/<repo>')
-        print('Example: python3 scripts/analyze-repo.py RockRunner007/template')
+        print('Example: python3 scripts/analyze-repo.py owner/repo')
         print('\nEnvironment variables:')
         print('  GITHUB_TOKEN - GitHub API token for higher rate limits')
         print('  OUTPUT_FORMAT - output format: "text" or "json" (default: text)')

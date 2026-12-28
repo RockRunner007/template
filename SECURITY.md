@@ -5,7 +5,7 @@ Thank you for helping keep this project and its users safe. If you believe you'v
 ## Responsible disclosure
 
 - Do not create a public issue for security vulnerabilities. Instead, contact the maintainers privately.
-- Email: security@your-org.example (update with your organization's security contact) or open a private GitHub Security Advisory if available.
+- [Report it privately on GitHub](../../security/advisories/new). Maintainers must turn on private vulnerability reporting in the repository settings for this link to work.
 - Provide clear reproduction steps, affected versions, impact summary, and suggested mitigations.
 
 ## Response
@@ -17,7 +17,3 @@ Thank you for helping keep this project and its users safe. If you believe you'v
 
 - Please do not post proof-of-concept code publicly until the issue is resolved or coordinated disclosure is agreed.
 - If you need to share proof-of-concept code, use private channels or GitHub Security Advisories.
-
-## Maintainer contact
-
-- @stevencarlson

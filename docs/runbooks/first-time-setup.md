@@ -48,8 +48,8 @@ choco install git nodejs postgresql redis docker-desktop
 
 ```bash
 # Clone repository
-git clone https://github.com/RockRunner007/template.git
-cd template
+git clone https://github.com/OWNER/REPO.git
+cd REPO
 
 # Verify you're on main branch
 git branch
@@ -486,10 +486,10 @@ Install for better development experience:
 
 ### Documentation
 
-- [README](../README.md) - Project overview
-- [Contributing](../CONTRIBUTING.md) - How to contribute
-- [Specs](../specs) - Feature specifications
-- [Docs](../docs) - Full documentation
+- [README](../../README.md) - Project overview
+- [Contributing](../../CONTRIBUTING.md) - How to contribute
+- [Specs](../../specs) - Feature specifications
+- [Docs](..) - Full documentation
 
 ### Common Resources
 
@@ -509,8 +509,8 @@ Install for better development experience:
 1. ✅ Local environment working
 2. ✅ Can run tests
 3. ✅ Created first feature branch
-4. Read [Contributing Guidelines](../CONTRIBUTING.md)
-5. Review [Spec-Driven Development](../specs/readme.md)
+4. Read [Contributing Guidelines](../../CONTRIBUTING.md)
+5. Review [Spec-Driven Development](../../specs/readme.md)
 6. Start implementing features!
 
 ## Checklist Summary

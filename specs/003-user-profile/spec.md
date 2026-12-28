@@ -127,5 +127,4 @@ Comprehensive user profile system allowing users to manage personal information,
 
 ## See Also
 
-- Implementation Plan: [plan.md](plan.md)
-- Task List: [tasks.md](tasks.md)
+This example stops at the spec. See [001-example](../001-example/) for a plan and task list.

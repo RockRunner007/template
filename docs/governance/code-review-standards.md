@@ -126,7 +126,7 @@ Check that PR description includes:
 Fix: Prevent duplicate session creation on rapid login
 
 ## Spec
-Implements: [001-authentication/spec.md](link)
+Implements: specs/001-authentication/spec.md
 
 ## Changes
 - Added mutex lock to login endpoint
@@ -264,9 +264,9 @@ Solution: Use parameterized queries:
 
 ```javascript
 db.query('SELECT * FROM users WHERE email = ?', [email])
-
-See: [OWASP SQL Injection](link)
 ```
+
+See: [OWASP SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
 
 ## Red Flags
 

@@ -140,7 +140,7 @@ All notable changes to this project will be documented in this file.
 - Support for Python 2.7
 - Deprecated XML API endpoints
 
-[2.1.0]: https://github.com/RockRunner007/template/releases/tag/v2.1.0
+[2.1.0]: https://github.com/OWNER/REPO/releases/tag/v2.1.0
 ```
 
 ### Categories (in order)
@@ -241,14 +241,12 @@ v3.0.0: Remove /v1/auth endpoints
 
 ## Release Automation
 
-GitHub Actions workflows for:
+This template has no release workflow. When you add one, cover:
 
 1. **Version bump** - Automated from commit messages (Conventional Commits)
 2. **Changelog generation** - Auto-generate from git log
 3. **Release creation** - Create GitHub Release automatically
 4. **Notification** - Slack/email announcement
-
-See: `.github/workflows/release.yml`
 
 ## Version Branching
 

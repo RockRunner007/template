@@ -175,12 +175,12 @@ v3.0.0: REMOVED
 > - v3.0.0 (Mar): v1 endpoints removed
 > 
 > **What to do:**
-> 1. Read [migration guide](link)
+> 1. Read [migration guide](https://example.com/migration-guide)
 > 2. Update your code to use /v2/auth
 > 3. Test in staging
 > 4. Deploy to production
 > 
-> Questions? Email support@example.com or post in [community forum](link).
+> Questions? Email support@example.com or post in [community forum](https://example.com/forum).
 
 ### Warning Phase (Active Usage)
 
