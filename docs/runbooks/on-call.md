@@ -24,6 +24,4 @@
 
 - Document the event, actions taken, and follow up with a post-incident review.
 
-## Notes for AI
-
-- Use `prompts/oncall.md` to produce quick triage scripts, escalation text templates, and prioritized action lists for on-call responders.
+AI prompt: [on-call](../prompts.md#on-call)

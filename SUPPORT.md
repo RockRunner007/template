@@ -12,7 +12,7 @@ Start with our documentation:
 - [Contributing Guide](CONTRIBUTING.md) — How to contribute to the project
 - [Security Policy](SECURITY.md) — How to report security vulnerabilities
 - `docs/runbooks/` — Operational guides for common tasks
-- `prompts/` — AI-friendly prompts for project context
+- [AI prompts](docs/prompts.md) — Prompt templates for common tasks
 
 ### Reporting Issues
 

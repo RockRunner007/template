@@ -17,7 +17,7 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
-          languages: "javascript,python"
+          languages: "python"
       - name: Autobuild
         uses: github/codeql-action/autobuild@v4
       - name: Perform CodeQL analysis

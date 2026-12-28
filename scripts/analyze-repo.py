@@ -23,7 +23,7 @@ import base64
 import urllib.request
 import urllib.error
 import urllib.parse
-from typing import Dict, List, Tuple, Optional
+from typing import List, Optional
 from datetime import datetime
 
 # Configuration
@@ -63,26 +63,26 @@ TEMPLATE_FILES = {
     'workflows': {
         '.github/workflows/': {'weight': 8, 'description': 'GitHub Actions workflows'},
     },
-    'examples': {
-        'example/': {'weight': 5, 'description': 'Example implementations'},
-    },
 }
 
 QUALITY_CHECKS = {
     'readme': {
+        'file': 'README.md',
         'minLength': 500,
         'shouldInclude': ['installation', 'usage', 'contributing', 'license'],
-        'description': 'README quality',
+        'description': 'README.md quality',
     },
     'contributing': {
+        'file': 'CONTRIBUTING.md',
         'minLength': 300,
         'shouldInclude': ['guidelines', 'process', 'tests', 'pull request'],
-        'description': 'Contributing guide quality',
+        'description': 'CONTRIBUTING.md quality',
     },
     'security': {
+        'file': 'SECURITY.md',
         'minLength': 200,
         'shouldInclude': ['vulnerability', 'report', 'responsible', 'disclosure'],
-        'description': 'Security policy quality',
+        'description': 'SECURITY.md quality',
     },
 }
 
@@ -118,6 +118,16 @@ def get_file_content(owner: str, repo: str, file_path: str) -> Optional[str]:
         return None
     except:
         return None
+
+
+def path_exists(owner: str, repo: str, path: str) -> bool:
+    """Check whether a non-empty file or a directory exists in a GitHub repo"""
+    if path.endswith('/'):
+        try:
+            return bool(make_github_request(f'/repos/{owner}/{repo}/contents/{path.rstrip("/")}'))
+        except Exception:
+            return False
+    return bool(get_file_content(owner, repo, path))
 
 
 def calculate_score(points: int, max_points: int) -> int:
@@ -286,7 +296,7 @@ def format_json(owner: str, repo: str, results: dict) -> str:
 
 def analyze_repository(owner: str, repo: str) -> dict:
     """Analyze GitHub repository"""
-    print(f'\nAnalyzing {owner}/{repo}...')
+    print(f'\nAnalyzing {owner}/{repo}...', file=sys.stderr)
     
     results = {
         'categories': {},
@@ -307,8 +317,7 @@ def analyze_repository(owner: str, repo: str) -> dict:
             category_max_points += metadata['weight']
             total_points += metadata['weight']
             
-            content = get_file_content(owner, repo, file_path)
-            if content:
+            if path_exists(owner, repo, file_path):
                 category_points += metadata['weight']
                 earned_points += metadata['weight']
         
@@ -319,64 +328,16 @@ def analyze_repository(owner: str, repo: str) -> dict:
         }
     
     # Quality checks
-    readme_content = get_file_content(owner, repo, 'README.md')
-    if readme_content:
-        checks = sum(1 for keyword in QUALITY_CHECKS['readme']['shouldInclude']
-                    if keyword in readme_content.lower())
-        score = min(100, round((len(readme_content) / QUALITY_CHECKS['readme']['minLength']) * 100 *
-                              (checks / len(QUALITY_CHECKS['readme']['shouldInclude']))))
-        results['quality']['readme'] = {
-            'found': True,
-            'score': score,
-            'description': 'README.md quality',
-            'details': f"Contains {checks}/{len(QUALITY_CHECKS['readme']['shouldInclude'])} recommended sections",
-        }
-    else:
-        results['quality']['readme'] = {
-            'found': False,
-            'score': 0,
-            'description': 'README.md quality',
-            'details': 'File not found',
-        }
-    
-    contributing_content = get_file_content(owner, repo, 'CONTRIBUTING.md')
-    if contributing_content:
-        checks = sum(1 for keyword in QUALITY_CHECKS['contributing']['shouldInclude']
-                    if keyword in contributing_content.lower())
-        score = min(100, round((len(contributing_content) / QUALITY_CHECKS['contributing']['minLength']) * 100 *
-                              (checks / len(QUALITY_CHECKS['contributing']['shouldInclude']))))
-        results['quality']['contributing'] = {
-            'found': True,
-            'score': score,
-            'description': 'CONTRIBUTING.md quality',
-            'details': f"Contains {checks}/{len(QUALITY_CHECKS['contributing']['shouldInclude'])} recommended sections",
-        }
-    else:
-        results['quality']['contributing'] = {
-            'found': False,
-            'score': 0,
-            'description': 'CONTRIBUTING.md quality',
-            'details': 'File not found',
-        }
-    
-    security_content = get_file_content(owner, repo, 'SECURITY.md')
-    if security_content:
-        checks = sum(1 for keyword in QUALITY_CHECKS['security']['shouldInclude']
-                    if keyword in security_content.lower())
-        score = min(100, round((len(security_content) / QUALITY_CHECKS['security']['minLength']) * 100 *
-                              (checks / len(QUALITY_CHECKS['security']['shouldInclude']))))
-        results['quality']['security'] = {
-            'found': True,
-            'score': score,
-            'description': 'SECURITY.md quality',
-            'details': f"Contains {checks}/{len(QUALITY_CHECKS['security']['shouldInclude'])} recommended sections",
-        }
-    else:
-        results['quality']['security'] = {
-            'found': False,
-            'score': 0,
-            'description': 'SECURITY.md quality',
-            'details': 'File not found',
+    for name, check in QUALITY_CHECKS.items():
+        content = get_file_content(owner, repo, check['file'])
+        keywords = check['shouldInclude']
+        found = sum(keyword in content.lower() for keyword in keywords) if content else 0
+        length_ratio = len(content) / check['minLength'] if content else 0
+        results['quality'][name] = {
+            'found': bool(content),
+            'score': min(100, round(length_ratio * 100 * found / len(keywords))),
+            'description': check['description'],
+            'details': f'Contains {found}/{len(keywords)} recommended sections' if content else 'File not found',
         }
     
     # Calculate overall score

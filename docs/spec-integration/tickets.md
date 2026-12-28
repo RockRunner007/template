@@ -71,12 +71,6 @@ Create a database model for users that stores email and hashed password.
 - `area:backend` or `area:frontend`
 - `phase:1` (groups by implementation phase)
 
-## Automated Ticket Creation
-
-### GitHub Actions Workflow
-
-Create `.github/workflows/create-tickets-from-tasks.yml` to automatically parse tasks.md and create GitHub Issues.
-
 ## Best Practices
 
 1. **Create tickets AFTER spec review** - Dont create tickets from incomplete specs

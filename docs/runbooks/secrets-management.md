@@ -22,6 +22,4 @@
 4. Search the repo for accidental exposures and remove them.
 5. Open a security incident and follow `docs/runbooks/incident-response.md` if necessary.
 
-## Notes for AI
-
-- Use `prompts/secrets-management.md` to generate step-by-step remediation playbooks and safe search commands for secrets.
+AI prompt: [secrets-management](../prompts.md#secrets-management)
