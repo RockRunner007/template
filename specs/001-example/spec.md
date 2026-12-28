@@ -3,7 +3,7 @@
 **Feature ID:** 001-authentication  
 **Status:** In Progress  
 **Last Updated:** 2026-01-19  
-**Owner:** @stevencarlson
+**Owner:** Your name or team
 
 ## Overview
 
@@ -175,5 +175,5 @@ Complete user authentication system supporting email/password registration and l
 ---
 
 **Spec Status:** ✅ Ready for Implementation Plan  
-**Approval:** @code-owners  
+**Approval:** Reviewer's name  
 **Implementation Estimate:** 2-3 weeks

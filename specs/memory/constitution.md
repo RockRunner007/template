@@ -75,9 +75,7 @@ tst/            # Tests
 ## Branching Strategy
 
 - `main` - Production ready code
-- `scarlson/cleanup` - Documentation and style fixes
-- `scarlson/spec` - New specifications and integration examples
-- Feature branches - Work on specific features
+- `{username}/{feature}` - All other work, merged through a pull request
 
 ## Specification Standards
 
@@ -220,6 +218,6 @@ This constitution will evolve as the project grows. Changes require:
 ## References
 
 - [Spec-Driven Development](https://github.com/github/spec-kit)
-- [Specification Format](../specs/readme.md)
-- [Contributing Guidelines](../CONTRIBUTING.md)
-- [Security Policy](../SECURITY.md)
+- [Specification Format](../readme.md)
+- [Contributing Guidelines](../../CONTRIBUTING.md)
+- [Security Policy](../../SECURITY.md)

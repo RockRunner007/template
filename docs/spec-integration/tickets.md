@@ -60,8 +60,8 @@ Create a database model for users that stores email and hashed password.
 - [ ] Model passes all unit tests
 
 ## Links
-- Spec: https://github.com/RockRunner007/template/blob/main/specs/001-authentication/spec.md
-- Tasks: https://github.com/RockRunner007/template/blob/main/specs/001-authentication/tasks.md
+- Spec: https://github.com/OWNER/REPO/blob/main/specs/001-authentication/spec.md
+- Tasks: https://github.com/OWNER/REPO/blob/main/specs/001-authentication/tasks.md
 ```
 
 **Labels:**
