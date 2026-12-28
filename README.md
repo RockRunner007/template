@@ -12,7 +12,8 @@ A language-agnostic starting point for internal services, with spec-driven devel
 2. Put code in `src/` and tests in `tst/`, then replace the placeholder steps in `.github/workflows/test-and-build.yml`.
 3. Update `AGENTS.md`, `SECURITY.md`, `SUPPORT.md` and `codeowners` with your project's details.
 4. Write your first spec by copying the structure of `specs/001-example/`. See [specs/readme.md](specs/readme.md).
-5. Trim or adapt the guides in `docs/`. Their stack details (Node.js, PostgreSQL, Redis) are examples.
+5. If your project calls an AI model, copy `.env.example` to `.env`, then use the [AI security checklist](docs/ai-security.md) and [evals](evals/README.md). If not, delete all three.
+6. Trim or adapt the guides in `docs/`. Their stack details (Node.js, PostgreSQL, Redis) are examples.
 
 ## Layout
 
@@ -21,6 +22,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
 | `src/`, `tst/` | Source code and tests |
 | `specs/` | Feature specs in [spec-kit](https://github.com/github/spec-kit) format, with examples |
 | `docs/` | Process guides, runbooks, [AI prompts](docs/prompts.md) and [stakeholder personas](docs/personas.md) |
+| `evals/` | Quality checks for AI output |
 | `infrastructure/terraform/` | Infrastructure as code |
 | `scripts/` | [Repository analyzer](scripts/README.md), which scores a GitHub repo against this template |
 | `_static/` | Architecture diagram and threat model |
@@ -30,7 +32,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
 
 - **Lifecycle:** [features](docs/lifecycle/feature-lifecycle.md), [releases](docs/lifecycle/release-management.md), [deprecation](docs/lifecycle/deprecation-policy.md)
 - **Governance:** [code review](docs/governance/code-review-standards.md), [change management](docs/governance/change-management.md), [dependencies](docs/governance/dependency-management.md), [onboarding](docs/governance/onboarding.md)
-- **Testing:** [strategy](docs/testing/test-pyramid.md), [security](docs/testing/security-testing.md), [performance](docs/testing/performance-testing.md)
+- **Testing:** [strategy](docs/testing/test-pyramid.md), [security](docs/testing/security-testing.md), [performance](docs/testing/performance-testing.md), [AI security](docs/ai-security.md)
 - **Infrastructure:** [overview](docs/infrastructure-overview.md), [environments](docs/environment-strategy.md)
 - **Runbooks:** [setup](docs/runbooks/first-time-setup.md), [deploy](docs/runbooks/deploy.md), [rollback](docs/runbooks/rollback.md), [incidents](docs/runbooks/incident-response.md), [on-call](docs/runbooks/on-call.md), [secrets](docs/runbooks/secrets-management.md), [monitoring](docs/runbooks/monitoring-observability.md)
 - **Specs:** [tickets](docs/spec-integration/tickets.md), [diagrams](docs/spec-integration/diagrams.md), [knowledge base](docs/spec-integration/knowledge-base.md)
@@ -41,7 +43,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
 |----------|---------|---------|
 | `test-and-build` | PRs and pushes to `main` | Placeholder for your build and tests |
 | `codeql-analysis` | Manual | Static analysis (set `languages` for your stack) |
-| `secret-detection` | Manual | gitleaks |
+| `secret-detection` | PRs and pushes to `main` | gitleaks (organizations need a license key) |
 | `container-scan-trivy` | Manual | Trivy filesystem scan |
 | `tfsec-iac-scan` | Manual | Terraform scan |
 
