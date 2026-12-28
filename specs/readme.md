@@ -21,8 +21,8 @@ specs/
 ├── 002-another-feature/
 │   └── [same structure]
 └── memory/
-    ├── constitution.md         # Project principles (immutable - governs all specs)
-    └── research/               # Shared research and context
+    ├── constitution.md         # Project principles that govern all specs
+    └── research-template.md    # Copy to research.md for a technical decision
 ```
 
 ## Workflow

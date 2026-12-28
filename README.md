@@ -11,7 +11,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
    - Delete or replace `.github/FUNDING.yml`, which points to this template's author.
    - Turn on **private vulnerability reporting** in the repo's security settings, because `SECURITY.md` links to it.
    - Add a `.github/CODEOWNERS` file if you want automatic review requests.
-4. Write your first spec by copying the structure of `specs/001-example/`. See [specs/readme.md](specs/readme.md).
+4. Record your technical choices in the [constitution](specs/memory/constitution.md), then write your first spec by copying the structure of `specs/001-example/`. See [specs/readme.md](specs/readme.md).
 5. If your project calls an AI model, use the [AI security checklist](docs/ai-security.md) and [evals](evals/README.md). If not, delete both. Never commit env files, including examples.
 6. Fill in the blanks in `docs/`, starting with [first-time setup](docs/runbooks/first-time-setup.md), and delete guides you don't need. The thresholds and time limits are suggested defaults.
 
