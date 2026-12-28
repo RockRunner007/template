@@ -22,6 +22,4 @@
 - Run verification tests to confirm restoration of service.
 - Open an incident or post-mortem documenting root cause and next steps.
 
-## Notes for AI
-
-- Use `prompts/rollback.md` for AI-generated step-by-step rollback plans and safe validation checks.
+AI prompt: [rollback](../prompts.md#rollback)

@@ -30,6 +30,4 @@
 - Update release notes and close the release ticket.
 - Record any deviations and lessons in the post-mortem runbook.
 
-## Notes for AI
-
-- Use the matching AI prompt at `prompts/deploy.md` to generate checklists and safe command snippets for deploys.
+AI prompt: [deploy](../prompts.md#deploy)

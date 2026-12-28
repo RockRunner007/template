@@ -27,6 +27,4 @@
 - Create a post-mortem, assign action items, and track remediation.
 - Update the runbook with any lessons learned.
 
-## Notes for AI
-
-- Use `prompts/incident-response.md` to generate triage checklists, sample incident messages, and prioritized mitigation actions.
+AI prompt: [incident-response](../prompts.md#incident-response)
