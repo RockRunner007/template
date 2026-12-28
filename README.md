@@ -13,7 +13,7 @@ A language-agnostic starting point for internal services, with spec-driven devel
    - Add a `.github/CODEOWNERS` file if you want automatic review requests.
 4. Write your first spec by copying the structure of `specs/001-example/`. See [specs/readme.md](specs/readme.md).
 5. If your project calls an AI model, use the [AI security checklist](docs/ai-security.md) and [evals](evals/README.md). If not, delete both. Never commit env files, including examples.
-6. Trim or adapt the guides in `docs/`. Their stack details (Node.js, PostgreSQL, Redis) are examples.
+6. Fill in the blanks in `docs/`, starting with [first-time setup](docs/runbooks/first-time-setup.md), and delete guides you don't need. The thresholds and time limits are suggested defaults.
 
 ## Layout
 
